@@ -405,11 +405,32 @@
 
     <script>
         // service workerの登録関係
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('service_worker.js').then(function(registration) {
-                console.log('ServiceWorker registration successful with scope: ', registration.scope);
-            }).catch(function(err) {
-                console.log('ServiceWorker registration failed: ', err);
+        /**
+        * Service Workerを登録する
+        *
+        * PWAのオフライン動作に必要
+        */
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", async () => {
+
+                try {
+                    // Service Workerを登録
+                    // index.htmlと同じディレクトリに配置
+                    const registration =
+                        await navigator.serviceWorker.register(
+                            "./service_worker.js"
+                        );
+                    console.log(
+                        "Service Worker登録成功",
+                        registration.scope
+                    );
+                } catch (error) {
+                    console.error(
+                        "Service Worker登録失敗",
+                        error
+                    );
+                }
             });
         }
         // CSVファイルのパス（dataフォルダ内）
