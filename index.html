@@ -780,7 +780,6 @@
                 if(enteredElement) {
                     if(songElements[filterLabel].type === "includes" && enteredElement.value.trim().length > 0) {
                         // 文字入力の場合はスペース区切り
-                        document.getElementById(filterLabel + "_or").checked = false;
                         enteredElement.value = "";
                     } else if(songElements[filterLabel].type === "member" || songElements[filterLabel].type === "attribute") {
                         enteredElement.checked = false;
