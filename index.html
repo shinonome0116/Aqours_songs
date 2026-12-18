@@ -180,16 +180,15 @@
                 <h1><img src="images/Aqours.png" height="72px" class="me-1">歌詞一覧</h1>
                 <!-- オフラインデータ更新 -->
                 <div class="offline-update">
-
                     <button type="button" id="updateAllButton">
                         オフラインデータを更新
                     </button>
-
-                    <p id="updateStatus" role="status" aria-live="polite">
-                        更新待機中
-                    </p>
-
-                    <progress id="updateProgress" value="0" max="100" style="width: 100%;"></progress>
+                    <div id="updateInfo" hidden>
+                        <p id="updateStatus" role="status" aria-live="polite">
+                            更新待機中
+                        </p>
+                        <progress id="updateProgress" value="0" max="100" style="width: 100%;"></progress>
+                    </div>
                 </div>
                 <div class="filter-conditions" id="filter-conditions">
                     <div class="title">
@@ -820,8 +819,18 @@
             const progress =
                 document.getElementById("updateProgress");
 
+            // 更新情報の表示領域
+            const updateInfo =
+                document.getElementById("updateInfo");
+
+            // 更新情報を表示
+            updateInfo.hidden = false;
+
             // 二重実行防止
             button.disabled = true;
+
+            // プログレスバー初期化
+            progress.value = 0;
 
             progress.value = 0;
             status.textContent = "更新を開始しています...";
@@ -969,6 +978,9 @@
 
                 // 更新ボタンを再び有効化
                 button.disabled = false;
+
+                // 更新情報を非表示にする
+                updateInfo.hidden = true;
             }
         }
 
