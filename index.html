@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-2W3VH63SBB"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
+        function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
 
         gtag('config', 'G-2W3VH63SBB');
@@ -13,7 +14,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="manifest.json">
-     <!-- BootstrapのCSS読み込み -->
+    <!-- BootstrapのCSS読み込み -->
     <link rel="stylesheet" href="css/bootstrap.css">
     <!-- Bootstrapのjs読み込み -->
     <script src="js/bootstrap.bundle.js"></script>
@@ -22,110 +23,132 @@
         body {
             font-family: Arial, sans-serif;
             scroll-behavior: auto;
-            background: 
-                linear-gradient(
-                    to bottom, 
-                    white 0%, 
+            background:
+                linear-gradient(to bottom,
+                    white 0%,
                     white 800px,
-                    #6CB3EA calc(min(5000px, 50% + 400px)), 
-                    #123098 100%
-                );
-            background-position: top, 100px 0; /* 各レイヤーの位置を指定 */
+                    #6CB3EA calc(min(5000px, 50% + 400px)),
+                    #123098 100%);
+            background-position: top, 100px 0;
+            /* 各レイヤーの位置を指定 */
             background-repeat: no-repeat;
         }
+
         .numazu {
             background-image: url("images/bg.jpg");
             background-repeat: no-repeat;
             background-position: center top;
         }
+
         .content {
-            background: linear-gradient(
-                to right, 
-                rgba(255, 255, 255, 0), 
-                rgba(255, 255, 255, 1) 8px, 
-                rgba(255, 255, 255, 1) calc(100% - 8px), 
-                rgba(255, 255, 255, 0)
-            );
-            
-            background: linear-gradient(
-            );
+            background: linear-gradient(to right,
+                    rgba(255, 255, 255, 0),
+                    rgba(255, 255, 255, 1) 8px,
+                    rgba(255, 255, 255, 1) calc(100% - 8px),
+                    rgba(255, 255, 255, 0));
+
+            background: linear-gradient();
         }
+
         a {
             cursor: pointer;
         }
-        .songs-container{
+
+        .songs-container {
             .song {
                 margin-bottom: 20px;
             }
-            .song-title, .hint-title {
+
+            .song-title,
+            .hint-title {
                 font-weight: bold;
                 font-size: 1.2em;
             }
+
             .song-title {
                 background-color: #19b1f6;
             }
+
             .song-lyrics {
                 margin-top: 10px;
                 margin-bottom: 16px;
                 white-space: pre-wrap;
             }
         }
-        .index-container{
+
+        .index-container {
             margin-bottom: 16px;
+
             .hint {
                 margin-bottom: 16px;
             }
+
             .hint-title {
                 font-weight: bold;
                 font-size: 1.2em;
             }
+
             .song {
                 margin-bottom: 4px;
             }
         }
+
         .keyword-input {
             display: flex;
+
             .input-box {
                 display: flex;
                 flex-wrap: wrap;
                 margin-right: 16px;
+
                 .input {
                     width: 100%;
                 }
             }
+
             .serch-method {
-                > * {
+                >* {
                     margin-right: 8px;
                 }
+
                 display: flex;
             }
         }
-        .member, .attribute {
+
+        .member,
+        .attribute {
             .checkboxlist {
-                display:flex;
+                display: flex;
                 flex-wrap: wrap;
                 margin-bottom: 8px;
+
                 div {
                     margin-right: 32px;
                 }
             }
         }
+
         .filter-conditions {
             margin-bottom: 32px;
+
             >div {
                 margin-bottom: 8px;
             }
         }
+
         .highlight {
             background-color: #00FFFF;
         }
+
         .liveOption {
             width: calc(100% - 80px);
         }
+
         .answer-container {
             margin-top: 40px;
             margin-bottom: 20px;
             font-size: 1rem;
+
             .liveOption {
                 width: calc(100% - 100px);
             }
@@ -142,264 +165,282 @@
             object-fit: cover;
             width: calc(min(350px, 100%));
         }
+
         .creatorBox {
             display: flex;
         }
     </style>
 </head>
+
 <body>
     <div class="numazu">
-    <div class="container">
-    <div class="mx-md-5 px-3 content">
-    <h1><img src="images/Aqours.png" height="72px" class="me-1">歌詞一覧</h1>
-    <div class="filter-conditions" id="filter-conditions">
-        <div class="title">
-            <div class="title row">
-                <label for="filterInput" class="fw-bold">曲名で絞り込み:</label>
-            </div>
-            <div class="keyword-input row">
-                <div class="input-box col-7">
-                    <input type="text" id="title" class="form-control" placeholder="キーワードを入力してください" width="100%">                    
-                </div>
-                <div class="serch-method col-4">
-                    <input type="checkbox" class="form-check-input" id="title_or" checked>        
-                    <div class="form-check-label">OR検索</div> 
-                </div>
-            </div>
-        </div>
-        <div class="lyrics">
-            <div class="title row">
-                <label for="filterInput" class="fw-bold">歌詞で絞り込み:</label>
-            </div>
-            <div class="keyword-input row">
-                <div class="input-box col-7">
-                    <input type="text" id="lyrics" class="form-control" placeholder="キーワードを入力してください" width="100%">                    
-                </div>
-                <div class="serch-method col-4">
-                    <input type="checkbox" class="form-check-input" id="lyrics_or" checked>        
-                    <div class="form-check-label">OR検索</div> 
-                </div>
-            </div>
-        </div>
-        <div class="writer">
-            <div class="title">
-                <label for="filterInput row" class="fw-bold">作詞者で絞り込み:</label>
-            </div>
-            <div class="keyword-input row">
-                <div class="input-box col-7">
-                    <input type="text" id="writers" class="form-control" placeholder="キーワードを入力してください">                    
-                </div>
-                <div class="serch-method col-4">
-                    <input type="checkbox" class="form-check-input" id="writers_or" checked>        
-                    <div class="form-check-label">OR検索</div>       
-                </div>
-            </div>
-        </div>
-        <div class="composition">
-            <div class="title">
-                <label for="filterInput" class="fw-bold">作曲者で絞り込み:</label>
-            </div>
-            <div class="keyword-input row">
-                <div class="input-box col-7">
-                    <input type="text" id="compositions" class="form-control" placeholder="キーワードを入力してください">                    
-                </div>
-                <div class="serch-method col-4">
-                    <input type="checkbox" class="form-check-input" id="compositions_or" checked>        
-                    <div class="form-check-label">OR検索</div>       
-                </div>
-            </div>
-        </div>
-        <div class="arrangement">
-            <div class="title">
-                <label for="filterInput" class="fw-bold">編曲者で絞り込み:</label>
-            </div>
-            <div class="keyword-input row">
-                <div class="input-box col-7">
-                    <input type="text" id="arrangements" class="form-control" placeholder="キーワードを入力してください">                    
-                </div>
-                <div class="serch-method col-4">
-                    <input type="checkbox" class="form-check-input" id="arrangements_or" checked>
-                    <div class="form-check-label">OR検索</div>            
-                </div>
-            </div>
-        </div>       
-        <div class="member">
-            <div class="title">
-                <label for="filterInput" class="fw-bold">メンバーまたはユニットで絞り込み（OR検索）:</label>
-            </div>
-            <div class="checkboxlist">
-                <div class="checkbox">
-                    <input type="checkbox" id="chika">
-                    <label for="chikaCheckbox">千歌</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="riko">
-                    <label for="rikoCheckbox">梨子</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="kanan">
-                    <label for="rikoCheckbox">果南</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="dia">
-                    <label for="rikoCheckbox">ダイヤ</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="you">
-                    <label for="rikoCheckbox">曜</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="yoshiko">
-                    <label for="rikoCheckbox">善子</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="hanamaru">
-                    <label for="rikoCheckbox">花丸</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="mari">
-                    <label for="rikoCheckbox">鞠莉</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="ruby">
-                    <label for="rikoCheckbox">ルビィ</label>
-                </div>
-            </div>
-            <div class="checkboxlist">
-                <div class="checkbox">
-                    <input type="checkbox" id="cyaron">
-                    <label for="chikaCheckbox">CYaRon!</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="azalea">
-                    <label for="rikoCheckbox">AZALEA</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="guiltyKiss">
-                    <label for="rikoCheckbox">Guilty Kiss</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="yyy">
-                    <label for="rikoCheckbox">わいわいわい</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="saintSnow">
-                    <label for="rikoCheckbox">Saint Snow</label>
-                </div>
-            </div>
-        </div>
-        <div class="attribute">
-            <div class="title">
-                <label for="filterInput" class="fw-bold">曲の属性で絞り込み（OR検索）:</label>
-            </div>
-            <div class="checkboxlist">
-                <div class="checkbox">
-                    <input type="checkbox" id="aqours">
-                    <label for="chikaCheckbox">全員曲</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="unit">
-                    <label for="rikoCheckbox">ユニット</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="solo">
-                    <label for="rikoCheckbox">ソロ</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="grade">
-                    <label for="rikoCheckbox">学年</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="duoTrio">
-                    <label for="rikoCheckbox">デュオトリオ（ヨハネ含む）</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="saintAqoursSnow">
-                    <label for="rikoCheckbox">Saint Aqours Snow</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="yohane">
-                    <label for="rikoCheckbox">幻日のヨハネ</label>
-                </div>
-                <div class="checkbox">
-                    <input type="checkbox" id="small">
-                    <label for="rikoCheckbox">その他少人数編成</label>
-                </div>
-            </div>
-        </div>
-        
-        <div class="row">
-            <div class="title">
-                <label for="filterInput" class="fw-bold">その他設定:</label>
-            </div>
-            <div class="checkboxlist row">
-                <div class="checkbox col-12">
-                    <input type="checkbox" id="highlight" checked>
-                    <label for="chikaCheckbox">検索キーワードをハイライトする</label>
-                </div>
-                <div class="checkbox col-12">
-                    <input type="checkbox" id="index" checked>
-                    <label for="chikaCheckbox">目次を表示する</label>
-                </div>
-                <div class="checkbox col-12">
-                    <input type="checkbox" id="rowDisplay" checked>
-                    <label for="chikaCheckbox">横並びで表示する</label>
-                </div>
-                <div class="checkbox col-12">
-                    <input type="checkbox" id="showJacket" checked>
-                    <label for="creators">ジャケットイラストを表示する</label>
-                </div>
-                <div class="checkbox col-12">
-                    <input type="checkbox" id="showCreators" checked>
-                    <label for="creators">楽曲製作者情報を表示する</label>
-                </div>
-            </div>
-        </div>
+        <div class="container">
+            <div class="mx-md-5 px-3 content">
 
-        <div class="setting">
-            <div class="title">
-                <label for="filterInput" class="fw-bold">その他の機能:</label>
-            </div>
-            <div>
-                <div class="serch-execute">
-                    <span class="me-2">検索条件をクリア</span>
-                    <button id="clearButton">実行</button>
-                </div>
-                <div class="serch-execute">
-                    <span class="me-2">チェックした楽曲を表示</span>
-                    <button id="showSelected">実行</button>
-                </div>
-                <div class="serch-execute mb-2">
-                    <div>ライブセットリストを表示</div>
-                    <div class="d-flex">
-                        <select id="liveList" class="liveOption me-2"></select>
-                        <button id="liveButton">表示</button>
-                    </div>
-                </div>
-                <div class="serch-execute">
-                    <div>
-                        <span class="me-2" id="hintLabel">セトリクイズ</span>
-                        <button id="quizButton">出題</button>
-                        <button id="hardQuizButton">ハードモード</button>
-                    </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+                <h1><img src="images/Aqours.png" height="72px" class="me-1">歌詞一覧</h1>
+                <!-- オフラインデータ更新 -->
+                <div class="offline-update">
 
-        <div class="setting mb-4">
-            <div class="title">
-                <label for="filterInput" class="fw-bold">検索実行:</label>
-            </div>
-            <div class="serch-execute">
-                <button id="filterButton">検索</button>
+                    <button type="button" id="updateAllButton">
+                        オフラインデータを更新
+                    </button>
+
+                    <p id="updateStatus" role="status" aria-live="polite">
+                        更新待機中
+                    </p>
+
+                    <progress id="updateProgress" value="0" max="100" style="width: 100%;"></progress>
+                </div>
+                <div class="filter-conditions" id="filter-conditions">
+                    <div class="title">
+                        <div class="title row">
+                            <label for="filterInput" class="fw-bold">曲名で絞り込み:</label>
+                        </div>
+                        <div class="keyword-input row">
+                            <div class="input-box col-7">
+                                <input type="text" id="title" class="form-control" placeholder="キーワードを入力してください"
+                                    width="100%">
+                            </div>
+                            <div class="serch-method col-4">
+                                <input type="checkbox" class="form-check-input" id="title_or" checked>
+                                <div class="form-check-label">OR検索</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lyrics">
+                        <div class="title row">
+                            <label for="filterInput" class="fw-bold">歌詞で絞り込み:</label>
+                        </div>
+                        <div class="keyword-input row">
+                            <div class="input-box col-7">
+                                <input type="text" id="lyrics" class="form-control" placeholder="キーワードを入力してください"
+                                    width="100%">
+                            </div>
+                            <div class="serch-method col-4">
+                                <input type="checkbox" class="form-check-input" id="lyrics_or" checked>
+                                <div class="form-check-label">OR検索</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="writer">
+                        <div class="title">
+                            <label for="filterInput row" class="fw-bold">作詞者で絞り込み:</label>
+                        </div>
+                        <div class="keyword-input row">
+                            <div class="input-box col-7">
+                                <input type="text" id="writers" class="form-control" placeholder="キーワードを入力してください">
+                            </div>
+                            <div class="serch-method col-4">
+                                <input type="checkbox" class="form-check-input" id="writers_or" checked>
+                                <div class="form-check-label">OR検索</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="composition">
+                        <div class="title">
+                            <label for="filterInput" class="fw-bold">作曲者で絞り込み:</label>
+                        </div>
+                        <div class="keyword-input row">
+                            <div class="input-box col-7">
+                                <input type="text" id="compositions" class="form-control" placeholder="キーワードを入力してください">
+                            </div>
+                            <div class="serch-method col-4">
+                                <input type="checkbox" class="form-check-input" id="compositions_or" checked>
+                                <div class="form-check-label">OR検索</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="arrangement">
+                        <div class="title">
+                            <label for="filterInput" class="fw-bold">編曲者で絞り込み:</label>
+                        </div>
+                        <div class="keyword-input row">
+                            <div class="input-box col-7">
+                                <input type="text" id="arrangements" class="form-control" placeholder="キーワードを入力してください">
+                            </div>
+                            <div class="serch-method col-4">
+                                <input type="checkbox" class="form-check-input" id="arrangements_or" checked>
+                                <div class="form-check-label">OR検索</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member">
+                        <div class="title">
+                            <label for="filterInput" class="fw-bold">メンバーまたはユニットで絞り込み（OR検索）:</label>
+                        </div>
+                        <div class="checkboxlist">
+                            <div class="checkbox">
+                                <input type="checkbox" id="chika">
+                                <label for="chikaCheckbox">千歌</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="riko">
+                                <label for="rikoCheckbox">梨子</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="kanan">
+                                <label for="rikoCheckbox">果南</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="dia">
+                                <label for="rikoCheckbox">ダイヤ</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="you">
+                                <label for="rikoCheckbox">曜</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="yoshiko">
+                                <label for="rikoCheckbox">善子</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="hanamaru">
+                                <label for="rikoCheckbox">花丸</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="mari">
+                                <label for="rikoCheckbox">鞠莉</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="ruby">
+                                <label for="rikoCheckbox">ルビィ</label>
+                            </div>
+                        </div>
+                        <div class="checkboxlist">
+                            <div class="checkbox">
+                                <input type="checkbox" id="cyaron">
+                                <label for="chikaCheckbox">CYaRon!</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="azalea">
+                                <label for="rikoCheckbox">AZALEA</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="guiltyKiss">
+                                <label for="rikoCheckbox">Guilty Kiss</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="yyy">
+                                <label for="rikoCheckbox">わいわいわい</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="saintSnow">
+                                <label for="rikoCheckbox">Saint Snow</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="attribute">
+                        <div class="title">
+                            <label for="filterInput" class="fw-bold">曲の属性で絞り込み（OR検索）:</label>
+                        </div>
+                        <div class="checkboxlist">
+                            <div class="checkbox">
+                                <input type="checkbox" id="aqours">
+                                <label for="chikaCheckbox">全員曲</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="unit">
+                                <label for="rikoCheckbox">ユニット</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="solo">
+                                <label for="rikoCheckbox">ソロ</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="grade">
+                                <label for="rikoCheckbox">学年</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="duoTrio">
+                                <label for="rikoCheckbox">デュオトリオ（ヨハネ含む）</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="saintAqoursSnow">
+                                <label for="rikoCheckbox">Saint Aqours Snow</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="yohane">
+                                <label for="rikoCheckbox">幻日のヨハネ</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="small">
+                                <label for="rikoCheckbox">その他少人数編成</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="title">
+                            <label for="filterInput" class="fw-bold">その他設定:</label>
+                        </div>
+                        <div class="checkboxlist row">
+                            <div class="checkbox col-12">
+                                <input type="checkbox" id="highlight" checked>
+                                <label for="chikaCheckbox">検索キーワードをハイライトする</label>
+                            </div>
+                            <div class="checkbox col-12">
+                                <input type="checkbox" id="index" checked>
+                                <label for="chikaCheckbox">目次を表示する</label>
+                            </div>
+                            <div class="checkbox col-12">
+                                <input type="checkbox" id="rowDisplay" checked>
+                                <label for="chikaCheckbox">横並びで表示する</label>
+                            </div>
+                            <div class="checkbox col-12">
+                                <input type="checkbox" id="showJacket" checked>
+                                <label for="creators">ジャケットイラストを表示する</label>
+                            </div>
+                            <div class="checkbox col-12">
+                                <input type="checkbox" id="showCreators" checked>
+                                <label for="creators">楽曲製作者情報を表示する</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setting">
+                        <div class="title">
+                            <label for="filterInput" class="fw-bold">その他の機能:</label>
+                        </div>
+                        <div>
+                            <div class="serch-execute">
+                                <span class="me-2">検索条件をクリア</span>
+                                <button id="clearButton">実行</button>
+                            </div>
+                            <div class="serch-execute">
+                                <span class="me-2">チェックした楽曲を表示</span>
+                                <button id="showSelected">実行</button>
+                            </div>
+                            <div class="serch-execute mb-2">
+                                <div>ライブセットリストを表示</div>
+                                <div class="d-flex">
+                                    <select id="liveList" class="liveOption me-2"></select>
+                                    <button id="liveButton">表示</button>
+                                </div>
+                            </div>
+                            <div class="serch-execute">
+                                <div>
+                                    <span class="me-2" id="hintLabel">セトリクイズ</span>
+                                    <button id="quizButton">出題</button>
+                                    <button id="hardQuizButton">ハードモード</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting mb-4">
+                    <div class="title">
+                        <label for="filterInput" class="fw-bold">検索実行:</label>
+                    </div>
+                    <div class="serch-execute">
+                        <button id="filterButton">検索</button>
+                    </div>
+                </div>
+                <div id="liveTitle-container" class="fs-4 fw-bold"></div>
+                <div id="index-container" class="index-container row"></div>
+                <div id="songs-container" class="songs-container row"></div>
             </div>
         </div>
-        <div id="liveTitle-container" class="fs-4 fw-bold"></div>
-        <div id="index-container" class="index-container row"></div>
-        <div id="songs-container" class="songs-container row"></div>
-    </div>
-    </div>
     </div>
     </div>
 
@@ -443,7 +484,7 @@
         let answer;
         let quizCount;
         let quizHints = [];
-        let displayedInformation ="songs"
+        let displayedInformation = "songs"
         const settingIds = ["highlight", "index", "rowDisplay", "showJacket", "showCreators"];
         const songElements = {
             title: {
@@ -557,13 +598,23 @@
         };
 
         // ページが読み込まれたときにCSVを読み込む
-        window.onload = function() {
+        window.onload = function () {
             readQuery();
             fetch(songFilePath)
-                .then(response => response.text())  // CSVファイルをテキストとして取得
+                .then(response => {
+
+                    // HTTP 200番台以外はエラー
+                    if (!response.ok) {
+                        throw new Error(
+                            `CSV取得失敗: HTTP ${response.status}`
+                        );
+                    }
+
+                    return response.text();
+                })  // CSVファイルをテキストとして取得
                 .then(csvContent => {
                     songs = parseCSV(csvContent);  // CSVの内容を解析
-                    songs.forEach( song => {
+                    songs.forEach(song => {
                         song.selected = false;
                         song.writers = song.writers.split(",");
                         song.compositions = song.compositions.split(",");
@@ -574,13 +625,43 @@
                     getCondition();
                     displaySongs(filteredSongs(filterConditions));
                 })
-                .catch(error => {
-                    console.error('CSVファイルの読み込みエラー:', error);
-                    songs = loadSongsFromDB();
+                .catch(async error => {
+                    console.warn(
+                        "CSV取得失敗。IndexedDBから読み込みます。",
+                        error
+                    );
+
+                    try {
+
+                        // IndexedDBからデータを取得
+                        songs = await loadSongsFromDB();
+
+                        // 保存データが存在しない場合
+                        if (songs.length === 0) {
+                            throw new Error(
+                                "IndexedDBに楽曲データがありません"
+                            );
+                        }
+
+                        // 検索条件を取得
+                        getCondition();
+
+                        // 画面を更新
+                        displaySongs(
+                            filteredSongs(filterConditions)
+                        );
+
+                    } catch (dbError) {
+
+                        console.error(
+                            "IndexedDBからの復元に失敗しました",
+                            dbError
+                        );
+                    }
                 });
-            
-            
-            
+
+
+
             fetch(liveFilePath)
                 .then(response => response.json())  // CSVファイルをテキストとして取得
                 .then(liveJson => {
@@ -718,6 +799,186 @@
             });
         }
 
+        /**
+ * オフラインデータ更新処理
+ *
+ * 担当する処理：
+ * 1. Service Workerへ更新を依頼
+ * 2. 進捗状況を表示
+ * 3. 更新完了後、CSVをIndexedDBに保存
+ *
+ * Cache Storageへの保存処理は行わない。
+ */
+        async function updateAllData() {
+
+            const button =
+                document.getElementById("updateAllButton");
+
+            const status =
+                document.getElementById("updateStatus");
+
+            const progress =
+                document.getElementById("updateProgress");
+
+            // 二重実行防止
+            button.disabled = true;
+
+            progress.value = 0;
+            status.textContent = "更新を開始しています...";
+
+            try {
+
+                // Service Workerが利用可能か確認
+                if (!("serviceWorker" in navigator)) {
+                    throw new Error("Service Workerが利用できません");
+                }
+
+                // Service Workerの準備完了を待つ
+                const registration =
+                    await navigator.serviceWorker.ready;
+
+                const worker = registration.active;
+
+                if (!worker) {
+                    throw new Error("Service Workerが有効ではありません");
+                }
+
+                // Service Workerとの通信路
+                const channel = new MessageChannel();
+
+                /**
+                 * 更新完了まで待機するPromise
+                 */
+                await new Promise((resolve, reject) => {
+
+                    channel.port1.onmessage = async event => {
+
+                        const data = event.data;
+
+                        /**
+                         * ダウンロード進捗
+                         */
+                        if (data.type === "PROGRESS") {
+
+                            const percent = Math.round(
+                                data.completed / data.total * 100
+                            );
+
+                            progress.value = percent;
+
+                            status.textContent =
+                                `取得中: ${data.completed}/${data.total} (${percent}%)`;
+
+                        }
+
+                        /**
+                         * 全ファイルの取得完了
+                         */
+                        else if (data.type === "DONE") {
+
+                            status.textContent =
+                                "IndexedDBを更新しています...";
+
+                            try {
+
+                                /**
+                                 * CSVをJavaScriptのオブジェクトへ変換
+                                 *
+                                 * 既存のparseCSV()を使用
+                                 */
+                                const newSongs = parseCSV(data.csvContent);
+
+                                // CSV読み込み後の初期化
+                                newSongs.forEach(song => {
+
+                                    song.selected = false;
+
+                                    song.writers =
+                                        song.writers.split(",");
+
+                                    song.compositions =
+                                        song.compositions.split(",");
+
+                                    song.arrangements =
+                                        song.arrangements.split(",");
+                                });
+
+                                /**
+                                 * IndexedDBに保存
+                                 *
+                                 * 既存のsaveSongsToDB()を使用
+                                 */
+                                await saveSongsToDB(newSongs);
+
+                                // 画面表示用の変数も更新
+                                songs = newSongs;
+
+                                status.textContent =
+                                    "オフラインデータの更新が完了しました！";
+
+                                progress.value = 100;
+
+                                resolve();
+
+                            } catch (error) {
+
+                                reject(error);
+                            }
+                        }
+
+                        /**
+                         * Service Worker側のエラー
+                         */
+                        else if (data.type === "ERROR") {
+
+                            reject(new Error(data.message));
+                        }
+                    };
+
+                    channel.port1.onmessageerror = () => {
+                        reject(new Error("更新結果の受信に失敗しました"));
+                    };
+
+                    /**
+                     * Service Workerへ更新を依頼
+                     */
+                    worker.postMessage(
+                        {
+                            type: "UPDATE_ALL_DATA"
+                        },
+                        [
+                            channel.port2
+                        ]
+                    );
+                });
+
+                // IndexedDB更新後のデータを画面に反映
+                getCondition();
+                displaySongs(filteredSongs(filterConditions));
+
+                channel.port1.close();
+
+            } catch (error) {
+
+                status.textContent =
+                    `更新失敗: ${error.message}`;
+
+                console.error(error);
+
+            } finally {
+
+                // 更新ボタンを再び有効化
+                button.disabled = false;
+            }
+        }
+
+
+        /**
+        * 更新ボタンにイベントを登録
+         */
+        document.getElementById("updateAllButton")
+            .addEventListener("click", updateAllData);
+
         function resetList() {
             //ボタンの表示を初期化
             document.getElementById('filterButton').textContent = "検索";
@@ -735,23 +996,23 @@
         }
 
         // 検索実行時の処理
-        document.getElementById('filterButton').addEventListener('click', function() {
+        document.getElementById('filterButton').addEventListener('click', function () {
             // 入力フォームから検索条件を読み込み
             updateList();
         });
 
         settingIds.forEach(id => {
-            document.getElementById(id).addEventListener('change', function() {
-                if(displayedInformation === "hints") {
+            document.getElementById(id).addEventListener('change', function () {
+                if (displayedInformation === "hints") {
                     showHints()
-                } else if(displayedInformation === "lives") {
+                } else if (displayedInformation === "lives") {
                     showLives(document.getElementById("liveList").value);
                 } else {
                     updateList();
                 }
             })
         })
-        
+
         function updateList() {
             displayedInformation = "songs";
             getCondition();
@@ -761,44 +1022,44 @@
         }
 
         // 「チェックした楽曲を表示」ボタンを押したときの処理
-        document.getElementById('showSelected').addEventListener('click', function() {
+        document.getElementById('showSelected').addEventListener('click', function () {
             // 入力フォームから検索条件を読み込み
             getCondition();
             displaySongs(songs.filter(song => song.selected));
         });
 
-        document.getElementById('clearButton').addEventListener('click', function() {
+        document.getElementById('clearButton').addEventListener('click', function () {
             // 検索条件をクリア
             clearCondition();
             updateList();
         });
 
-        function clearCondition () {
+        function clearCondition() {
             // 検索条件をクリア
             filterLabels.forEach(filterLabel => {
                 let enteredElement = document.getElementById(filterLabel);
-                if(enteredElement) {
-                    if(songElements[filterLabel].type === "includes" && enteredElement.value.trim().length > 0) {
+                if (enteredElement) {
+                    if (songElements[filterLabel].type === "includes" && enteredElement.value.trim().length > 0) {
                         // 文字入力の場合はスペース区切り
                         enteredElement.value = "";
-                    } else if(songElements[filterLabel].type === "member" || songElements[filterLabel].type === "attribute") {
+                    } else if (songElements[filterLabel].type === "member" || songElements[filterLabel].type === "attribute") {
                         enteredElement.checked = false;
                     }
-                    
+
                 }
             })
         }
 
 
         // ライブ表示ボタンを押した時の処理
-        document.getElementById('liveButton').addEventListener('click', function() {
+        document.getElementById('liveButton').addEventListener('click', function () {
             displayedInformation = "lives";
             // 入力フォームから検索条件を読み込み
             showLives(document.getElementById("liveList").value);
         });
 
         // クイズ実行時の処理
-        document.getElementById('quizButton').addEventListener('click', function() {
+        document.getElementById('quizButton').addEventListener('click', function () {
             quizHints = [];
             displayedInformation = "quiz";
             // 入力フォームから検索条件を読み込み
@@ -807,7 +1068,7 @@
         });
 
         // ハードモードクイズ実行時の処理
-        document.getElementById('hardQuizButton').addEventListener('click', function() {
+        document.getElementById('hardQuizButton').addEventListener('click', function () {
             displayedInformation = "quiz";
             quizHints = [];
             // 入力フォームから検索条件を読み込み
@@ -820,7 +1081,7 @@
             showLives(liveId, hard);
 
             // ハードモードの場合ヒント表示回数を表示
-            if(hard) {
+            if (hard) {
                 const index = document.getElementById("indexTitle");
                 index.textContent = `ヒント表示回数： ${quizCount}回`;
             }
@@ -834,7 +1095,7 @@
             answerContainer.classList.add("answer-container");
             answerContainer.classList.add("me-2");
             const liveSelect = document.createElement("select");
-            liveSelect.id ="answerOption"
+            liveSelect.id = "answerOption"
             liveSelect.classList.add("liveOption");
             liveSelect.classList.add("me-2");
 
@@ -848,23 +1109,23 @@
                 newOption.textContent = live.title; // 表示テキストを設定
                 liveSelect.appendChild(newOption); // ドロップダウンに追加
             });
-            answerButton.addEventListener('click', function() {
+            answerButton.addEventListener('click', function () {
                 displayedInformation = "lives";
                 console.log(document.getElementById("answerOption").value)
                 console.log(answer)
                 // 正解と不正解の判定
-                if(answer === document.getElementById("answerOption").value) {
+                if (answer === document.getElementById("answerOption").value) {
                     showLives(answer);
                     const liveTitleContainer = document.getElementById('liveTitle-container');
                     const resultDiv = document.createElement("div");
-                    resultDiv.textContent= "正解" + (hard ? ` ヒント表示回数： ${quizCount}回` : "");
+                    resultDiv.textContent = "正解" + (hard ? ` ヒント表示回数： ${quizCount}回` : "");
                     resultDiv.classList.add('mb-4');
                     liveTitleContainer.appendChild(resultDiv)
                 } else {
                     showQuiz(answer, hard);
                     const liveTitleContainer = document.getElementById('liveTitle-container');
                     const resultDiv = document.createElement("div");
-                    resultDiv.textContent="不正解";
+                    resultDiv.textContent = "不正解";
                     resultDiv.classList.add('mb-4');
                     liveTitleContainer.appendChild(resultDiv)
                 }
@@ -894,7 +1155,7 @@
             liveTitleContainer.textContent = displayedLive.title;
 
             // 目次を表示
-            if(document.getElementById("index").checked) {
+            if (document.getElementById("index").checked) {
                 const indexTitleDiv = document.createElement('div');
                 indexTitleDiv.id = "indexTitle";
                 indexTitleDiv.textContent = "目次";
@@ -903,7 +1164,7 @@
                 indexTitleDiv.classList.add('fs-5');
                 indexTitleDiv.classList.add('mb-2');
                 indexContainer.appendChild(indexTitleDiv);
-                for(let i=0; i < displayedLive.day.length; i++) {
+                for (let i = 0; i < displayedLive.day.length; i++) {
                     const hintDiv = document.createElement('div');
                     hintDiv.classList.add('hint');
                     hintDiv.classList.add('row');
@@ -915,13 +1176,13 @@
                     hintTitleDiv.textContent = "Day." + (i + 1);
                     hintDiv.appendChild(hintTitleDiv);
 
-                    for(let j = 0; j < displayedLive.day[i].setList.length; j++ ) {
+                    for (let j = 0; j < displayedLive.day[i].setList.length; j++) {
                         const displayedSong = songs.find(song => {
                             return song.id === String(displayedLive.day[i].setList[j]);
                         });
                         const songDiv = document.createElement('div');
                         songDiv.classList.add('song');
-                        if(document.getElementById("rowDisplay").checked) {
+                        if (document.getElementById("rowDisplay").checked) {
                             songDiv.classList.add('col-12');
                             songDiv.classList.add('col-lg-6');
                             songDiv.classList.add('col-xxl-4');
@@ -931,8 +1192,8 @@
                         titleDiv.classList.add('song-title');
                         titleDiv.textContent = hard && !quizHints.includes(`${i}-${j}`) ? "?" : displayedSong.title;
                         titleDiv.classList.add('link-primary');
-                        titleDiv.addEventListener('click', function() {
-                            if(hard) {
+                        titleDiv.addEventListener('click', function () {
+                            if (hard) {
                                 titleDiv.textContent = displayedSong.title;
                                 quizCount++;
                                 quizHints.push(`${i}-${j}`);
@@ -954,8 +1215,8 @@
             }
 
             // ライブセットリストを表示
-            if(!hard) {
-                for(let i=0; i < displayedLive.day.length; i++) {
+            if (!hard) {
+                for (let i = 0; i < displayedLive.day.length; i++) {
                     const hintDiv = document.createElement('div');
                     hintDiv.classList.add('hint');
                     hintDiv.classList.add('row');
@@ -968,7 +1229,7 @@
                     hintTitleDiv.textContent = "Day." + (i + 1);
                     hintDiv.appendChild(hintTitleDiv);
 
-                    for(let j = 0; j < displayedLive.day[i].setList.length; j++ ) {
+                    for (let j = 0; j < displayedLive.day[i].setList.length; j++) {
                         const displayedSong = songs.find(song => {
                             return song.id === String(displayedLive.day[i].setList[j]);
                         });
@@ -984,11 +1245,11 @@
         // 曲名と歌詞を画面に表示する
         function displaySongs(songs) {
             resetList()
-            
+
             const indexContainer = document.getElementById('index-container');
 
             // 目次を表示
-            if(document.getElementById("index").checked) {
+            if (document.getElementById("index").checked) {
                 const indexTitleDiv = document.createElement('div');
                 indexTitleDiv.textContent = "目次";
                 indexTitleDiv.classList.add('col-12');
@@ -996,7 +1257,7 @@
                 indexTitleDiv.classList.add('fs-5');
                 indexTitleDiv.classList.add('mb-1');
                 indexContainer.appendChild(indexTitleDiv);
-                
+
                 const songCountDiv = document.createElement('div');
                 songCountDiv.textContent = `ヒット数:${songs.length}曲`;
                 songCountDiv.classList.add('col-12');
@@ -1007,7 +1268,7 @@
                 songs.forEach(song => {
                     const songDiv = document.createElement('div');
                     songDiv.classList.add('song');
-                    if(document.getElementById("rowDisplay").checked) {
+                    if (document.getElementById("rowDisplay").checked) {
                         songDiv.classList.add('col-12');
                         songDiv.classList.add('col-lg-6');
                         songDiv.classList.add('col-xxl-4');
@@ -1017,7 +1278,7 @@
                     titleDiv.classList.add('song-title');
                     titleDiv.classList.add('link-primary');
                     titleDiv.textContent = song.title;
-                    titleDiv.addEventListener('click', function() {
+                    titleDiv.addEventListener('click', function () {
                         document.getElementById(song.id).scrollIntoView({
                             block: 'start',
                             behaviour: 'instant'
@@ -1038,12 +1299,12 @@
             });
         }
 
-         /**
-         * CSVをパースして配列を返す関数
-         * @param {string} csvContent - CSVファイルの内容
-         * @returns {Array} - オブジェクトの配列（行ごとに分かれたデータ）
-         */
-         function parseCSV(csvContent) {
+        /**
+        * CSVをパースして配列を返す関数
+        * @param {string} csvContent - CSVファイルの内容
+        * @returns {Array} - オブジェクトの配列（行ごとに分かれたデータ）
+        */
+        function parseCSV(csvContent) {
             const rows = [];
             const parsedData = [];
             const jsonData = [];
@@ -1075,13 +1336,13 @@
 
                     // ダブルクオートが出てきた場合
                     if (char === '"') {
-                        if (row[i-1]===',' || row[i+1]===',' || i===0 || i === row.length - 1) {
+                        if (row[i - 1] === ',' || row[i + 1] === ',' || i === 0 || i === row.length - 1) {
                             insideQuotes = !insideQuotes; // クオート内外の状態を切り替える
                         }
-                        else if(row[i-1] !=='"') {
+                        else if (row[i - 1] !== '"') {
                             currentColumn += char;
                         }
-                        
+
                     } else if (char === ',' && !insideQuotes) {
                         columns.push(currentColumn.trim()); // カンマが区切り文字として認識
                         currentColumn = ''; // 新しい列の準備
@@ -1100,13 +1361,13 @@
                 parsedData.push(columns);
 
             });
-            
+
             for (let i = 1; i < parsedData.length; i++) {
                 let row = {};
                 for (let j = 0; j < parsedData[i].length; j++) {
-                    if(parsedData[i][j] === 'TRUE') {
+                    if (parsedData[i][j] === 'TRUE') {
                         row[parsedData[0][j]] = true;
-                    } else if(parsedData[i][j] === 'FALSE') {
+                    } else if (parsedData[i][j] === 'FALSE') {
                         row[parsedData[0][j]] = false;
                     } else {
                         row[parsedData[0][j]] = parsedData[i][j];
@@ -1136,7 +1397,7 @@
             filterConditionLabels.filter(filterConditionLabel => songElements[filterConditionLabel].type === 'includes').forEach(filterConditionLabel => {
                 // and検索ならtrueから始めて不一致条件があればfalseにする。or検索ならfalseから初めて一致条件があればtrueにする
                 let eachResult = !filterCondition[filterConditionLabel].orSearch;
-                if(filterCondition[filterConditionLabel].orSearch && filterCondition[filterConditionLabel].value.length === 0) {
+                if (filterCondition[filterConditionLabel].orSearch && filterCondition[filterConditionLabel].value.length === 0) {
                     eachResult = true;
                 }
                 filterCondition[filterConditionLabel].value.forEach(keyword => {
@@ -1145,77 +1406,77 @@
                     console.log(song[filterConditionLabel]);
                     console.log("typeof song[filterConditionLabel]");
                     console.log(typeof song[filterConditionLabel]);
-                    if(typeof song[filterConditionLabel] === 'object') {
+                    if (typeof song[filterConditionLabel] === 'object') {
                         song[filterConditionLabel].forEach(element => {
                             // 検索キーワードが含まれていた場合の処理
-                            if(element.toLowerCase().includes(keyword)) {
+                            if (element.toLowerCase().includes(keyword)) {
                                 // or検索なら結果をtrueにする
-                                if(filterCondition[filterConditionLabel].orSearch) {
+                                if (filterCondition[filterConditionLabel].orSearch) {
                                     eachResult = true;
                                 }
                             } else {
                                 // 検索キーワードが含まれていなかった場合の処理
                                 // and検索なら結果をfalseにする
-                                if(!filterCondition[filterConditionLabel].orSearch) {
+                                if (!filterCondition[filterConditionLabel].orSearch) {
                                     eachResult = false;
                                 }
                             }
                         });
                     } else {
                         // 検索キーワードが含まれていた場合の処理
-                        if(song[filterConditionLabel].toLowerCase().includes(keyword)) {
+                        if (song[filterConditionLabel].toLowerCase().includes(keyword)) {
                             // or検索なら結果をtrueにする
-                            if(filterCondition[filterConditionLabel].orSearch) {
+                            if (filterCondition[filterConditionLabel].orSearch) {
                                 eachResult = true;
                             }
                         } else {
                             // 検索キーワードが含まれていなかった場合の処理
                             // and検索なら結果をfalseにする
-                            if(!filterCondition[filterConditionLabel].orSearch) {
+                            if (!filterCondition[filterConditionLabel].orSearch) {
                                 eachResult = false;
                             }
                         }
                     }
                 })
-                if(!eachResult) {
+                if (!eachResult) {
                     includeResult = false;
                 }
             })
 
-            if(!includeResult) {
+            if (!includeResult) {
                 return false
             }
 
             // メンバー検索を実施。OR条件で検索する
             const memberConditionsLabels = filterConditionLabels.filter(filterConditionLabel => songElements[filterConditionLabel].type === 'member' && filterCondition[filterConditionLabel] === true);
             let memberResult = true;
-            if(memberConditionsLabels.length > 0) {
+            if (memberConditionsLabels.length > 0) {
                 memberResult = false;
                 memberConditionsLabels.forEach(filterConditionLabel => {
-                    if(song[filterConditionLabel] === filterCondition[filterConditionLabel]) {
+                    if (song[filterConditionLabel] === filterCondition[filterConditionLabel]) {
                         memberResult = true;
                     }
                 })
             }
 
-            if(!memberResult) {
+            if (!memberResult) {
                 return false
             }
 
             // 属性検索を実施。OR条件で検索する
             const attributeConditionsLabels = filterConditionLabels.filter(filterConditionLabel => songElements[filterConditionLabel].type === 'attribute' && filterCondition[filterConditionLabel] === true);
             let attributeResult = true;
-            if(attributeConditionsLabels.length > 0) {
+            if (attributeConditionsLabels.length > 0) {
                 attributeResult = false;
                 attributeConditionsLabels.forEach(filterConditionLabel => {
-                    if(song[filterConditionLabel] === filterCondition[filterConditionLabel]) {
+                    if (song[filterConditionLabel] === filterCondition[filterConditionLabel]) {
                         attributeResult = true;
                     }
                 })
             }
 
-            
-            if(!attributeResult) {
+
+            if (!attributeResult) {
                 return false
             }
 
@@ -1227,7 +1488,7 @@
             // 結果を入れるためのdivタグを作成
             const textDiv = document.createElement('div');
 
-            if(condition.length === 0 || !setting) {
+            if (condition.length === 0 || !setting) {
                 textDiv.textContent = text;
                 return textDiv;
             }
@@ -1241,7 +1502,7 @@
             splitedTexts.forEach(splitedText => {
                 const span = document.createElement('span');
                 span.textContent = splitedText;
-                if(conditionRegex.test(splitedText)) {
+                if (conditionRegex.test(splitedText)) {
                     span.classList.add('highlight');
                 }
                 textDiv.appendChild(span);
@@ -1254,9 +1515,9 @@
         function getCondition() {
             filterLabels.forEach(filterLabel => {
                 let enteredElement = document.getElementById(filterLabel);
-                if(enteredElement) {
-                    if(songElements[filterLabel].type === "includes") {
-                        if(enteredElement.value.trim().length > 0) {
+                if (enteredElement) {
+                    if (songElements[filterLabel].type === "includes") {
+                        if (enteredElement.value.trim().length > 0) {
                             // 文字入力の場合はスペース区切り
                             filterConditions[filterLabel] = { orSearch: document.getElementById(filterLabel + "_or").checked };
                             filterConditions[filterLabel].value = enteredElement.value.toLowerCase().split(/ |　/);
@@ -1264,7 +1525,7 @@
                             filterConditions[filterLabel] = { orSearch: document.getElementById(filterLabel + "_or").checked };
                             filterConditions[filterLabel].value = [];
                         }
-                    } else if(songElements[filterLabel].type === "member" || songElements[filterLabel].type === "attribute") {
+                    } else if (songElements[filterLabel].type === "member" || songElements[filterLabel].type === "attribute") {
                         filterConditions[filterLabel] = enteredElement.checked;
                     }
                 }
@@ -1278,26 +1539,26 @@
             url.search = '';
             // 
             filterLabels.forEach(filterLabel => {
-                if(songElements[filterLabel].type === "includes") {
-                    if(filterConditions[filterLabel].value.length) {
+                if (songElements[filterLabel].type === "includes") {
+                    if (filterConditions[filterLabel].value.length) {
                         url.searchParams.set(filterLabel, filterConditions[filterLabel].value.join(' '));
-                    } 
-                    if(filterConditions[filterLabel].orSearch) {
+                    }
+                    if (filterConditions[filterLabel].orSearch) {
                         url.searchParams.set(filterLabel + "_or", filterConditions[filterLabel].orSearch);
-                    } 
-                } else if(songElements[filterLabel].type === "member" || songElements[filterLabel].type === "attribute") {
-                    if(filterConditions[filterLabel]) {
+                    }
+                } else if (songElements[filterLabel].type === "member" || songElements[filterLabel].type === "attribute") {
+                    if (filterConditions[filterLabel]) {
                         url.searchParams.set(filterLabel, filterConditions[filterLabel]);
                     }
                 }
             })
-            if(document.getElementById("highlight").checked) {
+            if (document.getElementById("highlight").checked) {
                 url.searchParams.set("highlight", document.getElementById("highlight").checked);
             }
-            if(document.getElementById("index").checked) {
+            if (document.getElementById("index").checked) {
                 url.searchParams.set("index", document.getElementById("index").checked);
             }
-            if(document.getElementById("rowDisplay").checked) {
+            if (document.getElementById("rowDisplay").checked) {
                 url.searchParams.set("rowDisplay", document.getElementById("rowDisplay").checked);
             }
 
@@ -1314,19 +1575,19 @@
             // すべてのキーを取得
             const keys = Array.from(params.keys());
             keys.forEach(filterLabel => {
-                if(filterLabels.includes(filterLabel)) {
+                if (filterLabels.includes(filterLabel)) {
                     console.log(filterLabel);
-                    if(songElements[filterLabel].type === "includes") {
+                    if (songElements[filterLabel].type === "includes") {
                         filterConditions[filterLabel].value = urlParams.get(filterLabel);
                         document.getElementById(filterLabel).value = urlParams.get(filterLabel);
-                    } else if(songElements[filterLabel].type === "member" || songElements[filterLabel].type === "attribute") {
+                    } else if (songElements[filterLabel].type === "member" || songElements[filterLabel].type === "attribute") {
                         filterConditions[filterLabel] = urlParams.get(filterLabel);
                         document.getElementById(filterLabel).checked = urlParams.get(filterLabel);
                     }
                 } else {
-                    if(urlParams.get(filterLabel) === "true") {
+                    if (urlParams.get(filterLabel) === "true") {
                         document.getElementById(filterLabel).checked = true;
-                    } 
+                    }
                 }
             })
         }
@@ -1337,14 +1598,14 @@
             const backButton = document.createElement('a');
             backButton.textContent = "トップへ戻る";
             backButton.classList.add('link-primary');
-            backButton.addEventListener('click', function() {
+            backButton.addEventListener('click', function () {
                 document.getElementById('filter-conditions').scrollIntoView({
                     block: 'start'
                 });
             });
             const songDiv = document.createElement('div');
             songDiv.classList.add('song');
-            if(document.getElementById("rowDisplay").checked) {
+            if (document.getElementById("rowDisplay").checked) {
                 songDiv.classList.add('col-12');
                 songDiv.classList.add('col-lg-6');
                 songDiv.classList.add('col-xxl-4');
@@ -1364,7 +1625,7 @@
             selectCheck.id = "selected-" + displayedSong.id;
             selectCheck.checked = displayedSong.selected;
             selectCheck.classList.add('me-1');
-            selectCheck.addEventListener('click', function() {
+            selectCheck.addEventListener('click', function () {
                 songs.find(eachSong => eachSong.id === displayedSong.id).selected = document.getElementById("selected-" + displayedSong.id).checked;
                 console.log(displayedSong.id);
                 console.log(songs.find(eachSong => eachSong.id === displayedSong.id).selected);
@@ -1376,7 +1637,7 @@
 
             const lyricsDiv = document.createElement('div');
             lyricsDiv.classList.add('song-lyrics');
-            lyricsDiv.appendChild(highlightText(displayedSong.lyrics,filterConditions.lyrics.value, document.getElementById("highlight").checked));
+            lyricsDiv.appendChild(highlightText(displayedSong.lyrics, filterConditions.lyrics.value, document.getElementById("highlight").checked));
 
             titleBoxDiv.appendChild(selectCheck);
             titleBoxDiv.appendChild(titleDiv);
@@ -1385,14 +1646,14 @@
             const jacketDiv = document.createElement("div");
             jacketDiv.classList.add("jacketDiv");
 
-            if(document.getElementById('rowDisplay').checked) {
+            if (document.getElementById('rowDisplay').checked) {
                 jacketDiv.classList.add("text-center");
             }
             const jacket = document.createElement("img");
             jacket.src = `images/jacket/${displayedSong.jacket}`;
             jacket.classList.add("jacket");
 
-            if(document.getElementById('showCreators').checked) {
+            if (document.getElementById('showCreators').checked) {
                 // クリエイター情報を入れる用のdiv
                 const creatorsDiv = document.createElement('div');
 
@@ -1403,14 +1664,14 @@
                 writersTitleDiv.textContent = "作詞:";
                 writersTitleDiv.classList.add('me-3');
                 writersDiv.appendChild(writersTitleDiv);
-                
-                displayedSong.writers.forEach( writer => {
+
+                displayedSong.writers.forEach(writer => {
                     const writerDiv = document.createElement('div');
                     writerDiv.textContent = writer;
                     writerDiv.classList.add('me-1');
                     writerDiv.classList.add('link-primary');
                     // 作詞者名をクリックするとクリックした名前で検索を行う
-                    writerDiv.addEventListener('click', function() {
+                    writerDiv.addEventListener('click', function () {
                         clearCondition();
                         document.getElementById('writers').value = writer;
                         updateList();
@@ -1420,7 +1681,7 @@
                     });
                     writersDiv.appendChild(writerDiv);
                 })
-                
+
                 creatorsDiv.appendChild(writersDiv);
 
                 // 作曲者情報を入れる用のdiv
@@ -1430,14 +1691,14 @@
                 compositionsTitleDiv.textContent = "作曲:";
                 compositionsTitleDiv.classList.add('me-3');
                 compositionsDiv.appendChild(compositionsTitleDiv);
-                
-                displayedSong.compositions.forEach( composition => {
+
+                displayedSong.compositions.forEach(composition => {
                     const compositionDiv = document.createElement('div');
                     compositionDiv.textContent = composition;
                     compositionDiv.classList.add('me-1');
                     compositionDiv.classList.add('link-primary');
                     // 作曲者名をクリックするとクリックした名前で検索を行う
-                    compositionDiv.addEventListener('click', function() {
+                    compositionDiv.addEventListener('click', function () {
                         clearCondition();
                         document.getElementById('compositions').value = composition;
                         updateList();
@@ -1447,7 +1708,7 @@
                     });
                     compositionsDiv.appendChild(compositionDiv);
                 })
-                
+
                 creatorsDiv.appendChild(compositionsDiv);
 
 
@@ -1458,15 +1719,15 @@
                 arrangementsTitleDiv.textContent = "編曲:";
                 arrangementsTitleDiv.classList.add('me-3');
                 arrangementsDiv.appendChild(arrangementsTitleDiv);
-                
+
                 // 編曲者が複数いることを想定し、編曲者のリストをループする
-                displayedSong.arrangements.forEach( arrangement => {
+                displayedSong.arrangements.forEach(arrangement => {
                     const arrangementDiv = document.createElement('div');
                     arrangementDiv.textContent = arrangement;
                     arrangementDiv.classList.add('me-1');
                     arrangementDiv.classList.add('link-primary');
                     // 編曲者名をクリックするとクリックした名前で検索を行う
-                    arrangementDiv.addEventListener('click', function() {
+                    arrangementDiv.addEventListener('click', function () {
                         clearCondition();
                         document.getElementById('arrangements').value = arrangement;
                         updateList();
@@ -1482,8 +1743,8 @@
                 songDiv.appendChild(creatorsDiv);
             }
 
-            
-            if(document.getElementById('showJacket').checked) {
+
+            if (document.getElementById('showJacket').checked) {
                 jacketDiv.appendChild(jacket);
                 songDiv.appendChild(jacketDiv);
             }
@@ -1491,8 +1752,9 @@
             songDiv.appendChild(backButton);
             return songDiv
         }
-        
+
     </script>
 
 </body>
+
 </html>
